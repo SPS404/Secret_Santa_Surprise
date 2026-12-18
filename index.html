@@ -40,6 +40,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 .btn:hover{background:#d8b97f}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ivory);border-color:#4a5568}
 .btn.ghost:hover{border-color:var(--brass);background:rgba(198,165,107,.08)}
+
 /* gift v2 */
 #gift .rise{opacity:0}
 #gift.enter .rise{animation:rise 1s var(--d,0s) cubic-bezier(.22,1,.36,1) forwards}
@@ -262,14 +263,14 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var timers=[];function later(f,t){var id=setTimeout(f,t);timers.push(id)}
 function clearAll(){timers.forEach(clearTimeout);timers=[]}
 /* storage */
-var KEY='ssna.progress.v1',def={schemaVersion:1,casesSolved:0,bestHeistScore:0,bestWaveScore:0,soundEnabled:true};
+var KEY='ssna.progress.v1',def={schemaVersion:1,casesSolved:0,bestHeistScore:0,bestWaveScore:0,soundEnabled:true,case1Best:0,case1Solved:false};
 function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||'{}');var o={};for(var k in def)o[k]=typeof p[k]===typeof def[k]?p[k]:def[k];return o}catch(e){return Object.assign({},def)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 var P=load();
 var RANKS=['Rookie','Investigator','Senior Detective','Master Detective','Legendary Detective'];
 function rank(n){return RANKS[Math.min(n,3)+(n>=3?0:0)]&&RANKS[n>=3?(n>=4?4:3):n]}
 function paint(){var r=RANKS[Math.min(P.casesSolved,4)];$('sCases').textContent=P.casesSolved;$('sRank').textContent=r;$('rankTop').textContent=r;$('sHeist').textContent=P.bestHeistScore;$('sWave').textContent=P.bestWaveScore;
-$('mute').textContent=P.soundEnabled?'SOUND ON':'SOUND OFF';$('mute').setAttribute('aria-pressed',String(!P.soundEnabled))}
+$('mute').textContent=P.soundEnabled?'SOUND ON':'SOUND OFF';$('mute').setAttribute('aria-pressed',String(P.soundEnabled))}
 /* audio */
 var ac=null;
 function ctx(){if(!P.soundEnabled)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
@@ -295,7 +296,16 @@ e.style.cssText='--x:'+x+'px;--y:'+y+'px;--dx:'+(Math.random()*120-60)+'px;--dy:
 e.innerHTML='<svg viewBox="-12 -12 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="#eaf3ff" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">'+FL+'</svg>';
 alive++;e.addEventListener('animationend',function(){alive--;e.remove()});gift.appendChild(e);
 var n=performance.now();if(n-lastT>90){lastT=n;tone(2200+Math.random()*900,0,.22,'sine',.02)}}
-gift.addEventListener('pointerdown',function(e){if(!gift.classList.contains('off'))flake(e.clientX,e.clientY)});
+var holding=false,holdTimer=null,holdX=0,wind=0;
+function bigFlake(x,y){if(RM||alive>60)return;var e=document.createElement('div'),z=30+Math.random()*24;e.className='flake big';
+e.style.cssText='--x:'+x+'px;--y:'+y+'px;--dx:'+(wind+(Math.random()*60-30))+'px;--dy:'+(100+Math.random()*120)+'px;--r:'+(Math.random()*240-120)+'deg';
+e.innerHTML='<svg viewBox="-12 -12 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="#eaf3ff" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+FL+'</svg>';
+alive++;e.addEventListener('animationend',function(){alive--;e.remove()});gift.appendChild(e)}
+function endHold(){holding=false;clearInterval(holdTimer);wind=0}
+gift.addEventListener('pointerdown',function(e){if(!gift.classList.contains('off'))flake(e.clientX,e.clientY);if(RM||gift.classList.contains('off'))return;holdX=e.clientX;holding=true;clearInterval(holdTimer);holdTimer=setInterval(function(){bigFlake(holdX+Math.random()*140-70,-30-Math.random()*50)},85)});
+gift.addEventListener('pointermove',function(e){if(!holding)return;wind=Math.max(-70,Math.min(70,(e.clientX-holdX)*1.4));holdX=e.clientX});
+addEventListener('pointerup',endHold);addEventListener('pointercancel',endHold);
+
 (function(){var w=$('wire'),W=1000,H=64,d='M0 14';w.setAttribute('viewBox','0 0 '+W+' '+H);
 for(var x=0;x<=W;x+=20)d+='L'+x+' '+(14+12*Math.sin(x/W*Math.PI*6));
 w.innerHTML='<path d="'+d+'" fill="none" stroke="#2a3850" stroke-width="2" vector-effect="non-scaling-stroke"/>';
@@ -487,13 +497,13 @@ if(s!=='marcus'){ST.wrongAttempts++;view='verdict';ST.verdict={outcome:'wrong'};
 var req=['E1','E2','E3','E6'],cov=req.filter(function(id){return e.indexOf(id)>-1}).length/req.length;
 if(cov<0.5){view='verdict';ST.verdict={outcome:'insufficient'};render();return}
 var motiveOk=m==='money',methodOk=me==='blunt',full=motiveOk&&methodOk&&cov===1&&!ST.solutionRevealed;
-if(!ST.solved){ST.solved=true;P.casesSolved=(P.casesSolved||0)+1}
+ST.solved=true;if(!P.case1Solved){P.case1Solved=true;P.casesSolved=(P.casesSolved||0)+1}
 var score=Math.max(0,1000-ST.hintPenalty-ST.wrongAttempts*50);
 if(!P.case1Best||score>P.case1Best){P.case1Best=score}save();paint();
 var missing=[];if(!motiveOk)missing.push('the wrong motive was named');if(!methodOk)missing.push('the wrong method was named');if(cov<1)missing.push('not all decisive evidence was selected');
 ST.verdict={outcome:full?'correct':'partial',score:score,perfect:full,missing:missing.join('; ')||'none'};view='verdict';render()}
 function hintPanel(){var oid=firstOpen(),texts=HINTS[oid]||HINTS.accuse,h='<div class="cfpanel" style="max-width:480px"><h3>Need a Lead?</h3><p style="font-size:12px;color:var(--mute)">Each level gives you more, at a cost to your final score. Revisiting a level you\u2019ve already paid for is free.</p>'+texts.map(function(t,i){var used=ST.hintUsed[i+1];return '<div class="cfhintlvl'+(used?' used':'')+'"><span>Level '+(i+1)+(used?': '+t:' \u2014 -'+HCOST[i]+' pts')+'</span>'+(used?'':'<button data-hint="'+(i+1)+'">REVEAL</button>')+'</div>'}).join('')+'<button class="btn ghost" id="hintReveal" style="margin-top:8px">REVEAL FULL SOLUTION (-no rank)</button><div style="margin-top:10px"><button class="btn" id="hintClose">CLOSE</button></div></div>';$('gov')}
-function openHints(){var o=$('cf'),box=document.createElement('div');box.className='gov';box.innerHTML=hintContent();o.appendChild(box);box.onclick=function(e){var h=e.target.getAttribute('data-hint');if(h){h=+h;if(!ST.hintUsed[h]){ST.hintUsed[h]=true;ST.hintPenalty+=HCOST[h-1]}box.remove();openHints();render();return}if(e.target.id==='hintClose'){box.remove()}if(e.target.id==='hintReveal'){ST.solutionRevealed=true;box.remove();view='verdict';ST.acc={s:'marcus',m:'money',me:'blunt',e:Object.keys(ST.ev)};var score=Math.max(0,1000-ST.hintPenalty-ST.wrongAttempts*50);if(!ST.solved){ST.solved=true;P.casesSolved=(P.casesSolved||0)+1}ST.verdict={outcome:'partial',score:score,perfect:false,missing:'the solution was revealed rather than deduced'};save();paint();render()}}}
+function openHints(){var o=$('cf'),box=document.createElement('div');box.className='gov';box.innerHTML=hintContent();o.appendChild(box);box.onclick=function(e){var h=e.target.getAttribute('data-hint');if(h){h=+h;if(!ST.hintUsed[h]){ST.hintUsed[h]=true;ST.hintPenalty+=HCOST[h-1]}box.remove();openHints();render();return}if(e.target.id==='hintClose'){box.remove()}if(e.target.id==='hintReveal'){ST.solutionRevealed=true;box.remove();view='verdict';ST.acc={s:'marcus',m:'money',me:'blunt',e:Object.keys(ST.ev)};var score=Math.max(0,1000-ST.hintPenalty-ST.wrongAttempts*50);ST.solved=true;if(!P.case1Solved){P.case1Solved=true;P.casesSolved=(P.casesSolved||0)+1}ST.verdict={outcome:'partial',score:score,perfect:false,missing:'the solution was revealed rather than deduced'};save();paint();render()}}}
 function hintContent(){var oid=firstOpen(),texts=HINTS[oid]||HINTS.accuse;return '<div class="gp" style="text-align:left;max-width:460px"><h3>Need a Lead?</h3><p style="font-size:12px">Each level reveals more and costs more. A level you\u2019ve paid for can be reread for free.</p>'+texts.map(function(t,i){var used=ST.hintUsed[i+1];return '<div class="cfhintlvl'+(used?' used':'')+'"><span style="font-size:12px">'+(used?t:'Level '+(i+1)+' \u2014 -'+HCOST[i]+' pts')+'</span>'+(used?'':'<button data-hint="'+(i+1)+'">REVEAL</button>')+'</div>'}).join('')+'<div class="gb" style="margin-top:12px"><button class="btn ghost" id="hintReveal">REVEAL SOLUTION</button><button class="btn" id="hintClose">CLOSE</button></div></div>'}
 mt.addEventListener('click',function(e){var t=e.target;var ev=t.getAttribute('data-ev');if(ev){ST.viewEv=null;discover(ev);ST.evFrom=view;view='evidence';ST.viewEv=ev;render();return}
 var close=t.getAttribute('data-close');if(close){closeLook(close);return}
