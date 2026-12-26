@@ -4,10 +4,12 @@
 
 ### *A Christmas gift that unwraps into a midnight detective arcade.*
 
-[https://img.shields.io/badge/status-ready_to_play-C6A56B?style=for-the-badge&labelColor=0b0906]
-[https://img.shields.io/badge/type-single_file_app-922E42?style=for-the-badge&labelColor=0b0906]
-[https://img.shields.io/badge/build_step-none-6E9A7F?style=for-the-badge&labelColor=0b0906]
-[https://img.shields.io/badge/made_with-HTML%20%2B%20CSS%20%2B%20JS-E9E1D2?style=for-the-badge&labelColor=0b0906]
+<p align="center">
+  <img src="https://img.shields.io/badge/status-ready_to_play-C6A56B?style=for-the-badge&labelColor=0b0906" alt="Status: Ready to Play" />
+  <img src="https://img.shields.io/badge/type-single_file_app-922E42?style=for-the-badge&labelColor=0b0906" alt="Type: Single File App" />
+  <img src="https://img.shields.io/badge/build_step-none-6E9A7F?style=for-the-badge&labelColor=0b0906" alt="Build Step: None" />
+  <img src="https://img.shields.io/badge/made_with-HTML%20%2B%20CSS%20%2B%20JS-E9E1D2?style=for-the-badge&labelColor=0b0906" alt="Made With HTML + CSS + JS" />
+</p>
 
 ❄️ · 🕯️ · 🔍 · 🎁 · 🚔 · 🕵️ · 🏎️ · ❄️
 
