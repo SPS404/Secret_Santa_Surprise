@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Secret Santa Noir Arcade</title>
-<meta name="claude:search" content="An interactive Secret Santa gift. A wrapped Christmas present opens into a midnight detective arcade hub with three game tiles: a murder mystery, a thief maze chase and a police shooter. Hovering each tile slides in an illustrated character with a speech bubble. Dark noir look with brass and crimson accents.">
+<meta name="claude:search" content="An interactive Secret Santa gift. A wrapped Christmas present opens into a midnight detective arcade hub with four game tiles: a murder mystery, a thief maze chase, a police shooter and a post-apocalyptic racing game. Hovering each tile slides in an illustrated character with a speech bubble. Dark noir look with brass and crimson accents.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Cinzel+Decorative:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Cinzel+Decorative:wght@700;900&family=Black+Ops+One&display=swap">
 <style>
 :root{--bg:#090E17;--bg2:#111925;--bg3:#172231;--brass:#C6A56B;--ivory:#E9E1D2;--crim:#922E42;--mute:#8A97A8;--blue:#3E6FA8;--green:#6E9A7F;
 --d:'Bodoni Moda',Didot,Georgia,serif;--s:'Inter',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;
@@ -38,6 +38,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
 .btn{background:var(--brass);color:#16110a;border:1px solid var(--brass);padding:13px 22px;font-family:var(--m);font-size:13px;letter-spacing:.14em;font-weight:500;border-radius:0;transition:background .2s,transform .15s}
 .btn:hover{background:#d8b97f}.btn:active{transform:translateY(1px)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .btn.ghost{background:transparent;color:var(--ivory);border-color:#4a5568}
 .btn.ghost:hover{border-color:var(--brass);background:rgba(198,165,107,.08)}
 .flake.big svg{filter:drop-shadow(0 0 9px rgba(190,220,255,.85))}
@@ -85,10 +86,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 .hero p{color:var(--mute);font-size:clamp(15px,1.6vw,19px);margin:14px 0 0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:14px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{background:var(--bg2);border:1px solid #243145;display:flex;flex-direction:column;position:relative;transition:border-color .25s}
 .tile:hover,.tile:focus-within,.tile.active{border-color:var(--brass)}
 .stage{position:relative;height:210px;overflow:hidden;background:var(--bg3);border-bottom:1px solid #243145;cursor:pointer;touch-action:manipulation}
 .stage>svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.stage>.scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+/* MADMAX artwork: show the complete banner without cropping; keep its logo unobstructed. */
+.tile-madmax .stage{background:#120f0c;padding:8px}
+.tile-madmax .stage>.scene-image{object-fit:contain;object-position:center;width:100%;height:100%}
+.tile-madmax .char{width:27%;height:78%;right:10px;z-index:2}
+.tile-madmax .bubble{width:48%;z-index:3}
 .char{position:absolute;right:0;bottom:0;height:100%;width:50%;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,1.25,.4,1);pointer-events:none}
 .char svg{height:100%;width:100%}
 .bubble{position:absolute;left:12px;top:12px;width:52%;background:var(--ivory);color:#10151e;font-size:13px;line-height:1.35;font-weight:600;padding:10px 12px;border-radius:2px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s;pointer-events:none}
@@ -211,6 +219,59 @@ dialog p{color:var(--mute);line-height:1.5;margin:0 0 18px}
 .cfhintlvl button{background:var(--brass);color:#16110a;border:0;padding:6px 10px;font-family:var(--m);font-size:11px}
 .cfhintlvl.used{opacity:.7}
 
+#mm{background:#0b0706;z-index:30;overflow:hidden}
+#mmf{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b0706}
+.mmdock{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(16,10,8,.62);border:1px solid rgba(240,185,104,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.mmbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:32px;padding:0 10px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff8ee;font-family:var(--m);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:padding .22s ease,border-color .2s,box-shadow .22s,filter .2s,transform .18s ease}
+.mmbtn.mmback{background:linear-gradient(135deg,#8e2840,#c96228);border-color:rgba(245,205,126,.65)}
+.mmbtn.mmtab{background:linear-gradient(135deg,#1b5c72,#d98236);border-color:rgba(127,212,200,.65)}
+.mmbtn .mmico{font-size:13px;line-height:1;flex:none;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.mmbtn .mmlbl{max-width:0;opacity:0;margin-left:0;overflow:hidden;white-space:nowrap;transition:max-width .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,margin-left .2s ease}
+.mmbtn:hover,.mmbtn:focus-visible{transform:translateY(-1px);padding:0 13px;filter:brightness(1.1)}
+.mmbtn.mmback:hover,.mmbtn.mmback:focus-visible{border-color:#ffe4a8;box-shadow:0 4px 16px rgba(214,102,48,.55)}
+.mmbtn.mmtab:hover,.mmbtn.mmtab:focus-visible{border-color:#b8fff4;box-shadow:0 4px 16px rgba(96,204,196,.5)}
+.mmbtn:hover .mmlbl,.mmbtn:focus-visible .mmlbl{max-width:110px;opacity:1;margin-left:7px}
+.mmbtn:active{transform:translateY(0)}
+.mmcurt{position:absolute;inset:0;z-index:5;pointer-events:auto;overflow:hidden}
+.mmcurt.open{pointer-events:none}
+.mmcurt .mmp{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(220,90,28,.24) 0%,rgba(44,16,9,.97) 48%,#090504 100%);transition:transform .78s cubic-bezier(.7,.02,.2,1),opacity .5s .36s ease;will-change:transform}
+.mmcurt .mmp::before,.mmcurt .mmp::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,#e58b2e 0 12px,#120907 12px 24px);opacity:.82}
+.mmcurt .mmp::before{top:0}.mmcurt .mmp::after{bottom:0}
+.mmcurt .mmp.l{clip-path:polygon(0 0,53% 0,47% 14%,55% 27%,44% 40%,52% 48%,43% 58%,51% 71%,45% 86%,51% 100%,0 100%)}
+.mmcurt .mmp.r{clip-path:polygon(53% 0,100% 0,100% 100%,51% 100%,45% 86%,51% 71%,43% 58%,52% 48%,44% 40%,55% 27%,47% 14%)}
+.mmcurt .mmsh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(255,140,48,.3),rgba(52,18,10,.96) 50%,#0a0605 100%);opacity:0;transition:transform .86s cubic-bezier(.65,0,.22,1),opacity .55s .3s ease;will-change:transform}
+.mmcurt .mmsh.s1{clip-path:polygon(44% 40%,52% 48%,34% 64%,22% 48%)}
+.mmcurt .mmsh.s2{clip-path:polygon(52% 48%,68% 36%,76% 54%,51% 71%)}
+.mmcurt.crack .mmsh,.mmcurt.open .mmsh{opacity:1}
+.mmcurt.open .mmsh.s1{transform:translate(-95%,48%) rotate(-24deg) scale(.92);opacity:0}
+.mmcurt.open .mmsh.s2{transform:translate(98%,-36%) rotate(22deg) scale(.92);opacity:0}
+.mmcurt.crack{animation:mmshake .28s linear}
+@keyframes mmshake{0%,100%{transform:none}12%{transform:translate(-9px,6px) rotate(-.4deg)}26%{transform:translate(10px,-7px) rotate(.5deg)}42%{transform:translate(-7px,-5px) rotate(-.3deg)}58%{transform:translate(8px,5px) rotate(.3deg)}74%{transform:translate(-4px,3px)}88%{transform:translate(3px,-2px)}}
+.mmcurt.open .mmp.l{transform:translate(-108%,-3%) rotate(-4.5deg);opacity:0}
+.mmcurt.open .mmp.r{transform:translate(108%,3%) rotate(4.5deg);opacity:0}
+.mmcrack{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;opacity:0}
+.mmcrack .mc-sh{fill:none;stroke:#070302;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.mmcrack .mc-hi{fill:none;stroke:#fff4d8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #ff9a2e) drop-shadow(0 0 18px #ff3d0d);stroke-dasharray:1800;stroke-dashoffset:1800}
+.mmcrack .mc-sub{fill:none;stroke:#ffd99e;stroke-linecap:round;stroke-linejoin:round;opacity:.88;filter:drop-shadow(0 0 8px #ff6e1f);stroke-dasharray:900;stroke-dashoffset:900}
+.mmcurt.crack .mmcrack{opacity:1}
+.mmcurt.crack .mmcrack .mc-hi{animation:mmtear .22s cubic-bezier(.15,.95,.25,1) forwards}
+.mmcurt.crack .mmcrack .mc-sub{animation:mmtear .26s .04s cubic-bezier(.15,.95,.25,1) forwards}
+.mmcurt.open .mmcrack{opacity:0;transition:opacity .35s .25s ease}
+@keyframes mmtear{to{stroke-dashoffset:0}}
+.mmring{position:absolute;left:50%;top:48%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:4px solid #fff0c8;box-shadow:0 0 28px #ff6a1a,inset 0 0 18px #ff942e;z-index:8;pointer-events:none;opacity:0;transform:scale(.2)}
+.mmcurt.crack .mmring{animation:mmshock .38s ease-out forwards}
+@keyframes mmshock{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(26)}}
+.mmflash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 48%,rgba(255,244,210,.95),rgba(255,112,32,.52) 30%,transparent 72%);opacity:0}
+.mmcurt.crack .mmflash{animation:mmfl .36s ease-out forwards}
+@keyframes mmfl{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
+.mmcrest{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;pointer-events:none;transition:opacity .18s ease,transform .28s ease}
+.mmcrest b{display:block;font-family:"Black Ops One",Impact,system-ui,sans-serif;font-weight:400;font-size:clamp(48px,8.5vw,104px);line-height:.95;letter-spacing:.08em;background:linear-gradient(180deg,#ffe8b8 0%,#f5912e 48%,#9e241b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 28px rgba(0,0,0,.92)) drop-shadow(0 0 26px rgba(245,120,32,.32))}
+.mmcrest .mmsub{display:block;margin-top:10px;font-family:var(--m);font-size:12px;letter-spacing:.38em;color:#f0e2c8;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.mmgauge{position:relative;width:min(68vw,280px);height:6px;margin:24px auto 0;background:rgba(12,7,6,.85);border:1px solid rgba(240,148,58,.65);border-radius:99px;overflow:hidden;box-shadow:0 0 18px rgba(245,120,32,.25)}
+.mmgauge i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8e1e1e 0%,#f06824 55%,#ffd070 92%,#fff8e0 100%);box-shadow:0 0 14px rgba(255,156,56,.9);transform-origin:left center;transform:scaleX(0)}
+#mm:not(.off) .mmcurt:not(.open):not(.crack) .mmgauge i{animation:mmfill 1.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes mmfill{to{transform:scaleX(1)}}
+.mmcurt.crack .mmcrest,.mmcurt.open .mmcrest{opacity:0;transform:translate(-50%,-50%) scale(1.12)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.snow{display:none}}
 </style>
 </head>
@@ -244,7 +305,7 @@ dialog p{color:var(--mute);line-height:1.5;margin:0 0 18px}
 <button class="chip" id="replay">↻ REPLAY GIFT</button></div></header>
 <section class="hero"><div class="kicker">CLASSIFIED · FOR YOUR EYES ONLY</div>
 <h1>Secret Santa <span>Noir</span> Arcade</h1>
-<p>Three challenges. Three stories. One night to prove yourself.</p></section>
+<p>Four challenges. Four stories. One night to prove yourself.</p></section>
 <section class="tiles" id="tiles"></section>
 <section class="record" aria-label="Detective record">
 <div class="stat"><small>CASES SOLVED</small><b id="sCases">0</b></div>
@@ -256,6 +317,7 @@ dialog p{color:var(--mute);line-height:1.5;margin:0 0 18px}
 <div id="gm" class="screen off" role="dialog" aria-label="Precinct Siege, Cop vs. Robbers"><div class="sfx siege left" aria-hidden="true"><span class="siren-bulb r"></span><span class="siren-bulb b"></span></div><div class="sfx siege right" aria-hidden="true"><span class="siren-bulb r"></span><span class="siren-bulb b"></span></div><div class="gbar"><span class="gt">PRECINCT SIEGE · COP VS. ROBBERS</span><span id="gh" class="sr" aria-live="polite"></span><button class="chip" id="gp">PAUSE</button></div><canvas id="cv" width="960" height="600" aria-label="Game arena. You are the police officer; move with WASD, aim with the mouse, fire with click, dodge with Space, throw a grenade with G."></canvas><div id="gov" class="gov off"></div><div class="tc"><button id="tfire">FIRE</button><button id="tdodge">DODGE</button><button id="tnade">☢</button></div></div>
 <div id="hm" class="screen off" role="dialog" aria-label="Night Heist"><div class="sfx heist left" id="hmL" aria-hidden="true"></div><div class="sfx heist right" id="hmR" aria-hidden="true"></div><div class="gbar"><span class="gt">NIGHT HEIST · THIEF VS. POLICE</span><button class="chip" id="hp">PAUSE</button></div><canvas id="hv" width="560" height="740" aria-label="Maze. You are the thief: collect all loot, avoid police. Arrow keys or WASD move, E drops a smoke bomb, P pauses."></canvas><div id="hov" class="gov off"></div><div class="tc"><button id="hsmoke">SMOKE</button></div></div>
 <div id="cf" class="screen off" role="dialog" aria-label="The Case Files"><div class="gbar"><span class="gt" id="cft">THE CASE FILES</span><span class="cfsc" id="cfsc"></span><button class="chip" id="cfhint">NEED A LEAD?</button><button class="chip" id="cfcases">ALL CASES</button><button class="chip" id="cfexit">EXIT</button></div><div id="cfm" class="cfm"></div></div>
+<div id="mm" class="screen off" role="dialog" aria-label="MADMAX: Wasteland Rally"><iframe id="mmf" tabindex="-1" title="MADMAX: Wasteland Rally" src="about:blank" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-write" allowfullscreen></iframe><div class="mmdock" role="toolbar" aria-label="Arcade controls"><button class="mmbtn mmback" id="mmexit" type="button" aria-label="Back to Arcade"><span class="mmico" aria-hidden="true">←</span><span class="mmlbl">Arcade</span></button><a class="mmbtn mmtab" id="mmext" href="about:blank" target="_blank" rel="noopener noreferrer" aria-label="Open in new tab"><span class="mmico" aria-hidden="true">↗</span><span class="mmlbl">New Tab</span></a></div><div class="mmcurt" id="mmcurt" aria-hidden="true"><div class="mmp l"></div><div class="mmp r"></div><div class="mmsh s1"></div><div class="mmsh s2"></div><svg class="mmcrack" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="mc-sh" stroke-width="11" d="M520 480L440 400L550 270L470 140L530 0M520 480L430 580L510 710L450 860L510 1000M520 480L340 420L210 470L0 390M520 480L680 360L810 400L1000 310M520 480L760 540L890 610L1000 580M520 480L340 640L210 720L0 790M520 480L220 260L90 190L0 140M520 480L790 230L910 110L1000 40"/><path class="mc-sh" stroke-width="5" d="M550 270L650 210L730 250M440 400L320 350L250 400M430 580L320 550L240 600M510 710L640 740L720 690M450 860L330 900L250 960M680 360L710 240M760 540L740 660L820 740M340 640L400 760L340 830M340 420L300 300M520 480m-68 0l26-54 58-16 48 36 8 62-42 50-68 8-48-44zM520 480m-138-10l42-92 104-38 96 58 26 112-72 96-114 20-88-68z"/><path class="mc-hi" stroke-width="5" d="M520 480L440 400L550 270L470 140L530 0M520 480L430 580L510 710L450 860L510 1000M520 480L340 420L210 470L0 390M520 480L680 360L810 400L1000 310M520 480L760 540L890 610L1000 580M520 480L340 640L210 720L0 790M520 480L220 260L90 190L0 140M520 480L790 230L910 110L1000 40"/><path class="mc-sub" stroke-width="2" d="M550 270L650 210L730 250M440 400L320 350L250 400M430 580L320 550L240 600M510 710L640 740L720 690M450 860L330 900L250 960M680 360L710 240M760 540L740 660L820 740M340 640L400 760L340 830M340 420L300 300M520 480m-68 0l26-54 58-16 48 36 8 62-42 50-68 8-48-44zM520 480m-138-10l42-92 104-38 96 58 26 112-72 96-114 20-88-68z"/></svg><div class="mmring"></div><div class="mmflash"></div><div class="mmcrest"><b>MADMAX</b><span class="mmsub">Wasteland Rally</span><div class="mmgauge"><i></i></div></div></div></div>
 <dialog id="dlg"><h3 id="dt"></h3><p>This hub build contains the gift reveal and the noir hub. This game is not playable in it yet, and no progress is counted for opening it.</p><button class="btn" id="dc">BACK TO THE AGENCY</button></dialog>
 
 <script>
@@ -321,22 +383,25 @@ var K='stroke="#05080d" stroke-width="2" stroke-linejoin="round"';
 var det='<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M18 210V120q0-30 26-36h32q26 6 26 36v90z" fill="#5a4a38" '+K+'/><path d="M52 84l8 40 8-40" fill="#E9E1D2" '+K+'/><path d="M60 124v86" '+K+'/><circle cx="60" cy="62" r="19" fill="#d6a784" '+K+'/><path d="M40 52q20-12 40 0l6 4H34z" fill="#2a2018" '+K+'/><path d="M46 44q14-22 28 0z" fill="#3a2d20" '+K+'/><circle cx="53" cy="63" r="2" fill="#05080d"/><circle cx="67" cy="63" r="2" fill="#05080d"/><path d="M54 73q6 3 12 0" fill="none" '+K+'/><circle cx="102" cy="118" r="11" fill="rgba(198,165,107,.25)" stroke="#C6A56B" stroke-width="3"/><path d="M94 126l-12 14" stroke="#C6A56B" stroke-width="4" stroke-linecap="round"/></svg>';
 var thf='<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M20 210V124q0-34 24-40h32q24 6 24 40v86z" fill="#1d2735" '+K+'/><path d="M20 130h80" stroke="#922E42" stroke-width="5"/><path d="M42 84l18 16 18-16" fill="#2c3a4e" '+K+'/><circle cx="60" cy="62" r="19" fill="#d6a784" '+K+'/><path d="M40 52q20-26 40 0v6H40z" fill="#14181f" '+K+'/><rect x="40" y="56" width="40" height="13" fill="#05080d"/><path d="M48 62l8 2M72 62l-8 2" stroke="#E9E1D2" stroke-width="3" stroke-linecap="round"/><path d="M52 76q8 6 16 0" fill="none" '+K+'/><rect x="82" y="126" width="26" height="22" rx="3" fill="#C6A56B" '+K+'/><text x="95" y="142" font-size="13" text-anchor="middle" fill="#05080d" font-family="serif" font-weight="700">$</text></svg>';
 var cop='<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M18 210V124q0-34 26-40h32q26 6 26 40v86z" fill="#22405f" '+K+'/><path d="M50 84l10 14 10-14" fill="#E9E1D2" '+K+'/><circle cx="82" cy="112" r="7" fill="#C6A56B" '+K+'/><circle cx="60" cy="62" r="19" fill="#d6a784" '+K+'/><path d="M38 52q22-24 44 0z" fill="#16273b" '+K+'/><rect x="34" y="50" width="52" height="7" fill="#0d1a29" '+K+'/><circle cx="60" cy="44" r="5" fill="#C6A56B"/><circle cx="53" cy="64" r="2" fill="#05080d"/><circle cx="67" cy="64" r="2" fill="#05080d"/><path d="M52 73q8 4 16 0" fill="none" '+K+'/><path d="M30 138l-16 8 26 14z" fill="#d6a784" '+K+'/><path d="M88 130l24-14" stroke="#16273b" stroke-width="10" stroke-linecap="round"/><rect x="104" y="108" width="14" height="8" fill="#0d1218" '+K+'/></svg>';
+var racer='<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M18 210V128q0-34 26-42h32q26 8 26 42v82z" fill="#4B3426" stroke="#05080d" stroke-width="3"/><path d="M35 125l25 18 25-18" fill="none" stroke="#C6A56B" stroke-width="7"/><path d="M34 58q0-38 26-38t26 38v12H34z" fill="#B66B36" stroke="#05080d" stroke-width="3"/><path d="M36 58q24-12 48 0v14H36z" fill="#172231" stroke="#C6A56B" stroke-width="3"/><path d="M43 64h34" stroke="#E9E1D2" stroke-width="3"/><path d="M49 83l11 15 11-15" fill="#E9E1D2" stroke="#05080d" stroke-width="2"/><path d="M22 150l-12 28 22 8M98 150l12 28-22 8" fill="none" stroke="#B66B36" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="112" r="5" fill="#C6A56B"/></svg>';
 function sc(a,b,mid){return '<svg class="scene" viewBox="0 0 300 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+mid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'" stop-opacity=".55"/><stop offset="1" stop-color="'+b+'" stop-opacity=".45"/></linearGradient></defs><rect width="300" height="210" fill="url(#g'+mid+')"/>'}
 var scenes={
 1:sc('#C6A56B','#172231',1)+'<g fill="#e9e1d2" opacity=".85"><rect x="14" y="120" width="70" height="52" transform="rotate(-6 14 120)"/><rect x="40" y="108" width="70" height="52" transform="rotate(5 40 108)" opacity=".9"/></g><g stroke="#8a97a8" stroke-width="2"><path d="M26 134h40M26 144h30M52 124h40M52 134h34"/></g><g transform="rotate(-12 64 90)"><rect x="44" y="70" width="26" height="22" fill="#922E42" opacity=".85"/><text x="57" y="86" font-size="8" fill="#e9e1d2" text-anchor="middle" font-family="monospace">SEALED</text></g><circle cx="120" cy="165" r="22" fill="none" stroke="#C6A56B" stroke-width="5"/><path d="M136 181l22 22" stroke="#C6A56B" stroke-width="7" stroke-linecap="round"/></svg>',
 2:sc('#922E42','#3E6FA8',2)+'<g fill="#0b121d"><rect x="0" y="120" width="40" height="90"/><rect x="48" y="90" width="44" height="120"/><rect x="100" y="130" width="50" height="80"/></g><g fill="#e9c46a" opacity=".8"><rect x="56" y="100" width="6" height="8"/><rect x="72" y="118" width="6" height="8"/><rect x="108" y="142" width="6" height="8"/></g><path d="M40 0l-30 130h80z" fill="#3E6FA8" opacity=".28"/><g stroke="#C6A56B" stroke-width="3" fill="none"><path d="M16 196h120M16 196v-28h40v28M96 196v-20h40"/></g><circle cx="30" cy="180" r="7" fill="#C6A56B"/><rect x="118" y="168" width="18" height="12" fill="#C6A56B"/></svg>',
-3:sc('#3E6FA8','#922E42',3)+'<g fill="#0b121d"><rect x="0" y="130" width="60" height="80"/><rect x="66" y="100" width="36" height="110"/><rect x="108" y="140" width="46" height="70"/></g><path d="M20 50l50 40M150 40l-40 50" stroke="#922E42" stroke-width="3" opacity=".5"/><g fill="#922E42"><path d="M24 24l8 14h-16z"/><path d="M92 36l8 14h-16z"/><path d="M60 14l8 14h-16z"/></g><g stroke="#C6A56B" stroke-width="2" fill="none"><circle cx="40" cy="172" r="18"/><path d="M40 160l4 9h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z" fill="#C6A56B" stroke="none"/></g><rect x="14" y="196" width="130" height="4" fill="#C6A56B" opacity=".7"/></svg>'};
+3:sc('#3E6FA8','#922E42',3)+'<g fill="#0b121d"><rect x="0" y="130" width="60" height="80"/><rect x="66" y="100" width="36" height="110"/><rect x="108" y="140" width="46" height="70"/></g><path d="M20 50l50 40M150 40l-40 50" stroke="#922E42" stroke-width="3" opacity=".5"/><g fill="#922E42"><path d="M24 24l8 14h-16z"/><path d="M92 36l8 14h-16z"/><path d="M60 14l8 14h-16z"/></g><g stroke="#C6A56B" stroke-width="2" fill="none"><circle cx="40" cy="172" r="18"/><path d="M40 160l4 9h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z" fill="#C6A56B" stroke="none"/></g><rect x="14" y="196" width="130" height="4" fill="#C6A56B" opacity=".7"/></svg>',
+4:'<img class="scene-image" src="https://cdn.jsdelivr.net/gh/SPS404/MADMAX@main/assets/wasteland-rally-banner.svg" alt="MADMAX: Wasteland Rally — a desert racer charging through a canyon at last light" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=&quot;https://raw.githack.com/SPS404/MADMAX/main/assets/wasteland-rally-banner.svg&quot;;">'};
 var G=[
 {n:'GAME 01',cat:'MURDER MYSTERY INVESTIGATION',t:'The Case Files',d:'Three victims. Three impossible stories. Every suspect has something to hide. Find the truth.',b:'INVESTIGATE CASE',c:det,q:'Do you have what it takes to solve all the cases?'},
 {n:'GAME 02',cat:'THIEF VS. POLICE',t:'Night Heist',d:'Steal the loot, outsmart the patrols, and disappear before the sirens close in.',b:'START THE HEIST',c:thf,q:'Think you can outrun the sirens? Prove it.'},
-{n:'GAME 03',cat:'POLICE VS. ROBBERS',t:'Precinct Siege',d:'Your precinct is under siege. Survive every wave and prove that one officer can hold the line.',b:'DEFEND THE PRECINCT',c:cop,q:'Backup’s out. Can you hold the line against the whole crew?'}];
+{n:'GAME 03',cat:'POLICE VS. ROBBERS',t:'Precinct Siege',d:'Your precinct is under siege. Survive every wave and prove that one officer can hold the line.',b:'DEFEND THE PRECINCT',c:cop,q:'Backup’s out. Can you hold the line against the whole crew?'},
+{n:'GAME 04',cat:'POST-APOCALYPTIC RACING',t:'MADMAX: Wasteland Rally',d:'The road ends. The race doesn’t. Choose your wasteland, outrun your rivals, and conquer the desert.',b:'ENTER THE WASTELAND',c:racer,q:'Think you can survive the wasteland? Prove it.',url:'https://madmax-weld.vercel.app/'}];
 var tiles=$('tiles');
-G.forEach(function(g,i){var a=document.createElement('article');a.className='tile';
-a.innerHTML='<div class="stage" role="button" tabindex="0" aria-label="Meet the character for '+g.t+'">'+scenes[i+1]+'<div class="char">'+g.c+'</div><div class="bubble" role="status">'+g.q+'</div></div><div class="body"><span class="num">'+g.n+'</span><span class="cat">'+g.cat+'</span><h2>'+g.t+'</h2><p>'+g.d+'</p><button class="btn">'+g.b+'</button></div>';
+G.forEach(function(g,i){var a=document.createElement('article');a.className='tile'+(g.url?' tile-madmax':'');
+a.innerHTML='<div class="stage" role="button" tabindex="0" aria-label="Meet the character for '+g.t+'">'+scenes[i+1]+'<div class="char">'+g.c+'</div><div class="bubble" role="status">'+g.q+'</div></div><div class="body"><span class="num">'+g.n+'</span><span class="cat">'+g.cat+'</span><h2>'+g.t+'</h2><p>'+g.d+'</p>'+(g.url?'<a class="btn" href="'+g.url+'" target="_blank" rel="noopener noreferrer">'+g.b+'</a>':'<button class="btn">'+g.b+'</button>')+'</div>';
 var st=a.querySelector('.stage');
 function tog(){var on=a.classList.contains('active');document.querySelectorAll('.tile.active').forEach(function(t){t.classList.remove('active')});if(!on){a.classList.add('active');tick()}}
 st.addEventListener('click',tog);st.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
-a.querySelector('.btn').onclick=function(){tick();if(i===2){siege.start();return}if(i===1){heist.start();return}if(i===0){cf.start();return}$('dt').textContent=g.t;$('dlg').showModal()};
+if(!g.url){a.querySelector('.btn').onclick=function(){tick();if(i===2){siege.start();return}if(i===1){heist.start();return}if(i===0){cf.start();return}$('dt').textContent=g.t;$('dlg').showModal()}}else{a.querySelector('.btn').addEventListener('click',function(e){tick();if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();madmax.open(g.url,this)}})}
 tiles.appendChild(a)});
 $('dc').onclick=function(){$('dlg').close()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tile.active').forEach(function(t){t.classList.remove('active')})});
@@ -1105,6 +1170,27 @@ $('gp').onclick=function(){if(on&&s.st!=='over')pause()};
 $('tfire').addEventListener('pointerdown',function(e){e.preventDefault();tf=true});$('tfire').addEventListener('pointerup',function(){tf=false});$('tfire').addEventListener('pointercancel',function(){tf=false});
 $('tdodge').addEventListener('pointerdown',function(e){e.preventDefault();kd({code:'Space',repeat:false,preventDefault:function(){}})});
 return{start:start,stop:stop}})();
+var madmax=(function(){
+var el=$('mm'),fr=$('mmf'),curt=$('mmcurt'),ext=$('mmext'),exit=$('mmexit'),on=false,ret=null,loaded=false,ready=false,opened=false,tMin=0,tMax=0,tCrack=0,tFoc=0;
+function focusGame(){if(!on)return;try{fr.focus({preventScroll:true})}catch(e){try{fr.focus()}catch(e2){}}try{if(fr.contentWindow)fr.contentWindow.focus()}catch(e){}}
+function revealCurtain(){if(!on||opened)return;opened=true;clearTimeout(tMin);clearTimeout(tMax);curt.classList.add('crack');tCrack=setTimeout(function(){if(!on)return;curt.classList.add('open');focusGame();clearTimeout(tFoc);tFoc=setTimeout(focusGame,180)},280)}
+function onLoad(){if(!on||fr.getAttribute('src')==='about:blank')return;loaded=true;if(ready)revealCurtain();else focusGame()}
+function onKey(e){if(e.key==='Escape')close()}
+function open(url,trigger){
+if(on)return;on=true;ret=trigger||null;loaded=false;ready=false;opened=false;
+curt.classList.remove('open','crack');ext.href=url;fr.setAttribute('src',url);el.classList.remove('off');
+document.addEventListener('keydown',onKey);
+focusGame();
+tMin=setTimeout(function(){ready=true;if(loaded)revealCurtain()},1400);
+tMax=setTimeout(revealCurtain,3200)}
+function close(){
+if(!on)return;on=false;clearTimeout(tMin);clearTimeout(tMax);clearTimeout(tCrack);clearTimeout(tFoc);
+document.removeEventListener('keydown',onKey);fr.setAttribute('src','about:blank');
+curt.classList.remove('open','crack');el.classList.add('off');
+if(ret)ret.focus({preventScroll:true})}
+fr.addEventListener('load',onLoad);
+exit.onclick=function(){tick();close()};ext.onclick=tick;
+return{open:open,close:close}})();
 paint();
 })();
 </script>
